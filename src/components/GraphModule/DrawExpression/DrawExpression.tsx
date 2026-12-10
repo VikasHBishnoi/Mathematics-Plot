@@ -19,7 +19,7 @@ const DrawExpression: React.FC<DrawExpressionProps> = ({
   const { axisMin: xMin, axisMax: xMax } = state.xAxisDetails;
   const { axisMin: yMin, axisMax: yMax } = state.yAxisDetails;
 
-  // Evaluate the polynomial at x
+  // Evaluate the sum of coefficient-power terms at x.
   const evaluate = (x: number) => {
     let sum = 0;
     for (const param of expression.equationParamters.equationParamtersArray) {
@@ -31,26 +31,45 @@ const DrawExpression: React.FC<DrawExpressionProps> = ({
   };
 
   const sampleStep = step ?? (xMax - xMin) / (CANVAS_WIDTH * 1.5);
-  const points: { x: number; y: number }[] = [];
+  const hasNegativePower =
+    expression.equationParamters.equationParamtersArray.some(
+      (param) => param.power < 0,
+    );
+  const segments: { x: number; y: number }[][] = [[]];
+  let hasSplitAtZero = false;
   for (let x = xMin; x <= xMax; x += sampleStep) {
+    if (hasNegativePower && xMin < 0 && x >= 0 && !hasSplitAtZero) {
+      if (segments[segments.length - 1].length > 0) segments.push([]);
+      hasSplitAtZero = true;
+    }
     const y = evaluate(x);
-    if (!Number.isFinite(y)) continue;
-    points.push({ x: xToSvg(x, xMin, xMax), y: yToSvg(y, yMin, yMax) });
+    if (!Number.isFinite(y) || y < yMin || y > yMax) {
+      if (segments[segments.length - 1].length > 0) segments.push([]);
+      continue;
+    }
+    segments[segments.length - 1].push({
+      x: xToSvg(x, xMin, xMax),
+      y: yToSvg(y, yMin, yMax),
+    });
   }
 
-  // Convert points to SVG polyline string
-  const pointsStr = points.map((p) => `${p.x},${p.y}`).join(" ");
-
   return (
-    <polyline
-      points={pointsStr}
-      fill="none"
-      stroke={color}
-      strokeWidth={2.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      vectorEffect="non-scaling-stroke"
-    />
+    <g>
+      {segments.map((segment, index) =>
+        segment.length > 1 ? (
+          <polyline
+            key={index}
+            points={segment.map((point) => `${point.x},${point.y}`).join(" ")}
+            fill="none"
+            stroke={color}
+            strokeWidth={2.8}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        ) : null,
+      )}
+    </g>
   );
 };
 
