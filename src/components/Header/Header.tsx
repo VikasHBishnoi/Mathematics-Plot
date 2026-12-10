@@ -26,7 +26,7 @@ const Header: React.FC<HeaderProps> = ({ title }) => {
         buttons={[{ label: "Close", onClick: () => setShowFeedback(false) }]}
       >
         <p className="guide-intro">
-          Type a polynomial in <code>x</code>. The graph updates as you edit.
+          Enter a function of <code>x</code>. The graph updates as you edit.
         </p>
         <div className="guide-rules">
           <div>
@@ -35,29 +35,36 @@ const Header: React.FC<HeaderProps> = ({ title }) => {
               Use <code>+</code> and <code>-</code> between terms. The
               coefficient can be omitted (<code>x^2</code> means{" "}
               <code>1x^2</code>). Multiplication can be implicit (
-              <code>2x</code>) or use <code>*</code> (<code>2*x</code>).
+              <code>2x</code>) or use <code>*</code> (<code>2*x</code>). Write
+              reciprocals as <code>1/x</code> or <code>x^-1</code>.
             </span>
           </div>
           <div>
             <strong>Powers</strong>
             <span>
-              Use <code>^</code> followed by a whole number from 0 to 12, like{" "}
-              <code>x^3</code>. Constants and decimal coefficients are
+              Use <code>^</code> followed by a whole number from -12 to 12,
+              like <code>x^3</code> or <code>x^-2</code>. Negative powers are
+              undefined at <code>x = 0</code>, so the graph shows separate
+              branches there. Constants and decimal coefficients are
               supported.
             </span>
           </div>
           <div>
             <strong>Limits</strong>
             <span>
-              One variable (<code>x</code>) is supported. Parentheses, division,
-              and other functions such as <code>sin</code> are not supported
-              yet.
+              One variable (<code>x</code>) is supported. Division by powers
+              of <code>x</code> works; parentheses, division by other
+              expressions, and functions such as <code>sin</code> are not
+              supported yet.
             </span>
           </div>
         </div>
         <h3 className="guide-examples-title">Examples</h3>
         <div className="guide-examples">
           <code>x^2</code>
+          <code>x^-1</code>
+          <code>1/x</code>
+          <code>2/x^2 - 3/x</code>
           <code>x^3 - 3*x</code>
           <code>2*x^2 - 3*x + 1</code>
           <code>-0.5*x^2 + 4</code>

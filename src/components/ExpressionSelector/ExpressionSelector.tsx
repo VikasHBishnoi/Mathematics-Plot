@@ -5,7 +5,14 @@ import Button from "../FormElements/Button/Button";
 import { parseFormula } from "./formulaParser";
 import SERIES_COLORS from "../GraphModule/seriesColors";
 
-const formulaExamples = ["x^2", "x^3 - 3*x", "2*x^2 - 3*x + 1", "-0.5*x^2 + 4"];
+const formulaExamples = [
+  "x^2",
+  "x^3 - 3*x",
+  "2*x^2 - 3*x + 1",
+  "-0.5*x^2 + 4",
+  "1/x",
+  "1/x^2 - 2/x",
+];
 
 interface ExpressionSelectorProps {
   expressionArray: ExpressionInterface[];
