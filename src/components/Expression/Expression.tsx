@@ -23,7 +23,10 @@ const Expression: React.FC<ExpressionProps> = ({
   color,
 }) => {
   return (
-    <div className={`expression-card${expression.formulaError ? " has-error" : ""}`} style={{ "--series-color": color } as React.CSSProperties}>
+    <div
+      className={`expression-card${expression.formulaError ? " has-error" : ""}`}
+      style={{ "--series-color": color } as React.CSSProperties}
+    >
       <input
         className="expression-toggle"
         type="checkbox"
@@ -47,7 +50,9 @@ const Expression: React.FC<ExpressionProps> = ({
           />
         </div>
         {expression.formulaError && (
-          <p className="formula-warning" role="alert">{expression.formulaError}</p>
+          <p className="formula-warning" role="alert">
+            {expression.formulaError}
+          </p>
         )}
       </div>
       <Button

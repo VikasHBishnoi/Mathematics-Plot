@@ -16,7 +16,9 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
   return (
     <aside className="left-panel">
       <div className="panel-brand">
-        <div className="panel-mark" aria-hidden="true">ƒ</div>
+        <div className="panel-mark" aria-hidden="true">
+          ƒ
+        </div>
         <div>
           <h2>MathPlot</h2>
           <p>Explore functions visually</p>

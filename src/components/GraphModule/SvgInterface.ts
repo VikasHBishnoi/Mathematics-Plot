@@ -1,9 +1,9 @@
 export interface AxisDetails {
-    axisMin: number;
-    axisMax: number;
+  axisMin: number;
+  axisMax: number;
 }
 
 export interface Points {
-    x: number;
-    y: number;
+  x: number;
+  y: number;
 }

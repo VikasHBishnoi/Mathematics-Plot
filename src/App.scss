@@ -9,8 +9,17 @@
   overflow: hidden;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 @media (max-width: 760px), (max-height: 660px) {
-  .app-container { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
+  .app-container {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
 }

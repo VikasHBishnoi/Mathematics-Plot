@@ -17,7 +17,7 @@ const ExpressionSelector: React.FC<ExpressionSelectorProps> = ({
 }) => {
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement>,
-    index: number
+    index: number,
   ) => {
     const inputValue = event.target.value;
     setExpressionArray((prv) => {
@@ -36,7 +36,10 @@ const ExpressionSelector: React.FC<ExpressionSelectorProps> = ({
   const handleCheckboxChange = (index: number, checked: boolean) => {
     setExpressionArray((prev) => {
       const newExpression = [...prev];
-      newExpression[index] = { ...newExpression[index], isEquationShown: checked };
+      newExpression[index] = {
+        ...newExpression[index],
+        isEquationShown: checked,
+      };
       return newExpression;
     });
   };
@@ -76,21 +79,24 @@ const ExpressionSelector: React.FC<ExpressionSelectorProps> = ({
     <section className="expressions-section">
       <div className="expressions-heading">
         <span>Expressions</span>
-        <span className="expression-count">
-          {expressionArray.length}
-        </span>
+        <span className="expression-count">{expressionArray.length}</span>
       </div>
-      <Button
-        onClick={handleAddExpression}
-        bgClassName="add-function"
-      >
+      <Button onClick={handleAddExpression} bgClassName="add-function">
         + Add Function
       </Button>
       <div className="example-presets" aria-label="Quick formula examples">
         <span>Try a formula</span>
-        <div>{formulaExamples.map((formula) => (
-          <button type="button" key={formula} onClick={() => handleAddExample(formula)}>{formula}</button>
-        ))}</div>
+        <div>
+          {formulaExamples.map((formula) => (
+            <button
+              type="button"
+              key={formula}
+              onClick={() => handleAddExample(formula)}
+            >
+              {formula}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="expression-list">
         {expressionArray.map((expression, index) => (

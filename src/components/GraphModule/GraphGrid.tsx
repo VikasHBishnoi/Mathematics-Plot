@@ -13,13 +13,35 @@ const GraphGrid: React.FC = () => {
   const yStart = Math.ceil(yMin / yStep) * yStep;
   const xLines: number[] = [];
   const yLines: number[] = [];
-  for (let value = xStart; value <= xMax && xLines.length < 200; value += xStep) xLines.push(value);
-  for (let value = yStart; value <= yMax && yLines.length < 200; value += yStep) yLines.push(value);
+  for (let value = xStart; value <= xMax && xLines.length < 200; value += xStep)
+    xLines.push(value);
+  for (let value = yStart; value <= yMax && yLines.length < 200; value += yStep)
+    yLines.push(value);
 
   return (
     <g aria-hidden="true">
-      {xLines.map((value) => <line key={`xgrid-${value}`} x1={xToSvg(value, xMin, xMax)} x2={xToSvg(value, xMin, xMax)} y1={0} y2={CANVAS_HEIGHT} stroke="#edf0f5" strokeWidth={1} />)}
-      {yLines.map((value) => <line key={`ygrid-${value}`} x1={0} x2={CANVAS_WIDTH} y1={yToSvg(value, yMin, yMax)} y2={yToSvg(value, yMin, yMax)} stroke="#edf0f5" strokeWidth={1} />)}
+      {xLines.map((value) => (
+        <line
+          key={`xgrid-${value}`}
+          x1={xToSvg(value, xMin, xMax)}
+          x2={xToSvg(value, xMin, xMax)}
+          y1={0}
+          y2={CANVAS_HEIGHT}
+          stroke="#edf0f5"
+          strokeWidth={1}
+        />
+      ))}
+      {yLines.map((value) => (
+        <line
+          key={`ygrid-${value}`}
+          x1={0}
+          x2={CANVAS_WIDTH}
+          y1={yToSvg(value, yMin, yMax)}
+          y2={yToSvg(value, yMin, yMax)}
+          stroke="#edf0f5"
+          strokeWidth={1}
+        />
+      ))}
     </g>
   );
 };

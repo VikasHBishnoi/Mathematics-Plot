@@ -42,7 +42,15 @@ const DrawExpression: React.FC<DrawExpressionProps> = ({
   const pointsStr = points.map((p) => `${p.x},${p.y}`).join(" ");
 
   return (
-    <polyline points={pointsStr} fill="none" stroke={color} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+    <polyline
+      points={pointsStr}
+      fill="none"
+      stroke={color}
+      strokeWidth={2.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      vectorEffect="non-scaling-stroke"
+    />
   );
 };
 

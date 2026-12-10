@@ -23,7 +23,9 @@ interface GraphCanvasProps {
 
 const GraphSvg: React.FC<GraphCanvasProps> = ({ expressionArray }) => {
   const { state, dispatch } = useProvider();
-  const visibleExpressions = expressionArray.filter((expr) => expr.isEquationShown && !expr.formulaError);
+  const visibleExpressions = expressionArray.filter(
+    (expr) => expr.isEquationShown && !expr.formulaError,
+  );
 
   useEffect(() => {
     dispatch({
@@ -48,7 +50,10 @@ const GraphSvg: React.FC<GraphCanvasProps> = ({ expressionArray }) => {
   return (
     <div className="main-canvas-area">
       <div className="graph-header">
-        <div><span className="graph-eyebrow">LIVE PREVIEW</span><h2>Function graph</h2></div>
+        <div>
+          <span className="graph-eyebrow">LIVE PREVIEW</span>
+          <h2>Function graph</h2>
+        </div>
         <span className="graph-count">{visibleExpressions.length} plotted</span>
       </div>
       <div className="graph-body">
@@ -58,9 +63,19 @@ const GraphSvg: React.FC<GraphCanvasProps> = ({ expressionArray }) => {
             <p className="graph-empty">Select a function to plot it here.</p>
           ) : (
             <div className="graph-legend">
-              {expressionArray.map((expr, idx) => expr.isEquationShown && !expr.formulaError ? (
-                <span key={idx}><i style={{ backgroundColor: SERIES_COLORS[idx % SERIES_COLORS.length] }} />f(x) = {expr.equationInputStr}</span>
-              ) : null)}
+              {expressionArray.map((expr, idx) =>
+                expr.isEquationShown && !expr.formulaError ? (
+                  <span key={idx}>
+                    <i
+                      style={{
+                        backgroundColor:
+                          SERIES_COLORS[idx % SERIES_COLORS.length],
+                      }}
+                    />
+                    f(x) = {expr.equationInputStr}
+                  </span>
+                ) : null,
+              )}
             </div>
           )}
         </aside>
@@ -71,14 +86,20 @@ const GraphSvg: React.FC<GraphCanvasProps> = ({ expressionArray }) => {
           aria-label="Cartesian graph of the selected functions"
         >
           <defs>
-            <clipPath id="plot-area"><rect x="0" y="0" width={CANVAS_WIDTH} height={CANVAS_HEIGHT} /></clipPath>
+            <clipPath id="plot-area">
+              <rect x="0" y="0" width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
+            </clipPath>
           </defs>
           <GraphGrid />
           <g clipPath="url(#plot-area)">
             {expressionArray.map((expr, idx) =>
               expr.isEquationShown && !expr.formulaError ? (
-                <DrawExpression key={"draw" + idx} expression={expr} color={SERIES_COLORS[idx % SERIES_COLORS.length]} />
-              ) : null
+                <DrawExpression
+                  key={"draw" + idx}
+                  expression={expr}
+                  color={SERIES_COLORS[idx % SERIES_COLORS.length]}
+                />
+              ) : null,
             )}
           </g>
           <AxisComponent />

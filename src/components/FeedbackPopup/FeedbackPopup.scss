@@ -1,17 +1,108 @@
-.modal-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(19,29,48,.5); backdrop-filter:blur(5px); }
-.modal-content { width:min(540px,100%); max-height:min(86vh,720px); overflow:auto; padding:28px; border:1px solid #e6eaf1; border-radius:20px; background:#fff; color:#23324a; box-shadow:0 24px 80px rgba(15,28,52,.24); animation:modalIn .18s ease-out; }
-.modal-content h2 { margin:0 0 10px; color:#1d2a40; font-size:1.4rem; letter-spacing:-.035em; }
-.modal-body { color:#58677d; font-size:.92rem; line-height:1.6; }
-.guide-intro { margin:0 0 18px; }
-.guide-rules { display:grid; gap:10px; }
-.guide-rules > div { display:grid; gap:3px; padding:12px 14px; border:1px solid #edf0f5; border-radius:12px; background:#fafbfe; }
-.guide-rules strong { color:#34445e; font-size:.82rem; }
-.modal-content code { border-radius:5px; padding:2px 5px; background:#f0f1ff; color:#5154c8; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.88em; }
-.guide-examples-title { margin:20px 0 9px; color:#34445e; font-size:.86rem; }
-.guide-examples { display:flex; flex-wrap:wrap; gap:8px; }
-.guide-examples code { padding:7px 9px; }
-.modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
-.modal-actions button { min-height:40px; padding:0 17px; border:0; border-radius:10px; color:#fff; background:#5858dc; cursor:pointer; font-weight:700; }
-.modal-actions button:hover { background:#4848c6; }
-@keyframes modalIn { from { transform:translateY(8px) scale(.99); opacity:0; } to { transform:translateY(0) scale(1); opacity:1; } }
-@media (prefers-reduced-motion:reduce) { .modal-content { animation:none; } }
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(19, 29, 48, 0.5);
+  backdrop-filter: blur(5px);
+}
+.modal-content {
+  width: min(540px, 100%);
+  max-height: min(86vh, 720px);
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid #e6eaf1;
+  border-radius: 20px;
+  background: #fff;
+  color: #23324a;
+  box-shadow: 0 24px 80px rgba(15, 28, 52, 0.24);
+  animation: modalIn 0.18s ease-out;
+}
+.modal-content h2 {
+  margin: 0 0 10px;
+  color: #1d2a40;
+  font-size: 1.4rem;
+  letter-spacing: -0.035em;
+}
+.modal-body {
+  color: #58677d;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.guide-intro {
+  margin: 0 0 18px;
+}
+.guide-rules {
+  display: grid;
+  gap: 10px;
+}
+.guide-rules > div {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #fafbfe;
+}
+.guide-rules strong {
+  color: #34445e;
+  font-size: 0.82rem;
+}
+.modal-content code {
+  border-radius: 5px;
+  padding: 2px 5px;
+  background: #f0f1ff;
+  color: #5154c8;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.88em;
+}
+.guide-examples-title {
+  margin: 20px 0 9px;
+  color: #34445e;
+  font-size: 0.86rem;
+}
+.guide-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.guide-examples code {
+  padding: 7px 9px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+.modal-actions button {
+  min-height: 40px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: #5858dc;
+  cursor: pointer;
+  font-weight: 700;
+}
+.modal-actions button:hover {
+  background: #4848c6;
+}
+@keyframes modalIn {
+  from {
+    transform: translateY(8px) scale(0.99);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-content {
+    animation: none;
+  }
+}

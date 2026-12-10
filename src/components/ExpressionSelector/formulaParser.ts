@@ -1,14 +1,17 @@
 import { ExpressionParameters } from "../../Interface";
 
 export type FormulaResult = {
-  parameters: { equationParamtersArray: ExpressionParameters[]; constant: number };
+  parameters: {
+    equationParamtersArray: ExpressionParameters[];
+    constant: number;
+  };
   error?: string;
 };
 
 const numberPattern = "(?:\\d+(?:\\.\\d*)?|\\.\\d+)";
 const termPattern = new RegExp(
   `^([+-]?)(?:(?:(${numberPattern})\\*?x|x)(?:\\^(\\d+))?|(${numberPattern}))$`,
-  "i"
+  "i",
 );
 
 export function parseFormula(value: string): FormulaResult {
@@ -18,7 +21,11 @@ export function parseFormula(value: string): FormulaResult {
 
   const terms = input.match(/[+-]?[^+-]+/g) ?? [];
   if (terms.join("") !== input) {
-    return { parameters: empty, error: "Check the operators and write each term with + or - between terms." };
+    return {
+      parameters: empty,
+      error:
+        "Check the operators and write each term with + or - between terms.",
+    };
   }
 
   const equationParamtersArray: ExpressionParameters[] = [];
@@ -28,24 +35,37 @@ export function parseFormula(value: string): FormulaResult {
     if (!match) {
       return {
         parameters: empty,
-        error: "Use a polynomial such as x^2 - 3*x + 1. A coefficient is optional (x^2 means 1x^2). Only x, numbers, +, -, *, and whole-number powers are supported.",
+        error:
+          "Use a polynomial such as x^2 - 3*x + 1. A coefficient is optional (x^2 means 1x^2). Only x, numbers, +, -, *, and whole-number powers are supported.",
       };
     }
     const sign = match[1] === "-" ? -1 : 1;
     if (match[4] !== undefined) {
       const value = Number(match[4]);
       if (!Number.isFinite(value) || value > 1e9) {
-        return { parameters: empty, error: "Keep constants at or below 1,000,000,000 so the graph stays readable." };
+        return {
+          parameters: empty,
+          error:
+            "Keep constants at or below 1,000,000,000 so the graph stays readable.",
+        };
       }
       constant += sign * value;
     } else {
-      const coefficient = sign * (match[2] === undefined ? 1 : Number(match[2]));
+      const coefficient =
+        sign * (match[2] === undefined ? 1 : Number(match[2]));
       const power = match[3] === undefined ? 1 : Number(match[3]);
       if (!Number.isFinite(coefficient) || Math.abs(coefficient) > 1e9) {
-        return { parameters: empty, error: "Keep coefficients at or below 1,000,000,000 so the graph stays readable." };
+        return {
+          parameters: empty,
+          error:
+            "Keep coefficients at or below 1,000,000,000 so the graph stays readable.",
+        };
       }
       if (power > 12) {
-        return { parameters: empty, error: "Powers from 0 to 12 are supported." };
+        return {
+          parameters: empty,
+          error: "Powers from 0 to 12 are supported.",
+        };
       }
       equationParamtersArray.push({
         coefficient,
