@@ -42,20 +42,18 @@ const Header: React.FC<HeaderProps> = ({ title }) => {
           <div>
             <strong>Powers</strong>
             <span>
-              Use <code>^</code> followed by a whole number from -12 to 12,
-              like <code>x^3</code> or <code>x^-2</code>. Negative powers are
+              Use <code>^</code> followed by a whole number from -12 to 12, like{" "}
+              <code>x^3</code> or <code>x^-2</code>. Negative powers are
               undefined at <code>x = 0</code>, so the graph shows separate
-              branches there. Constants and decimal coefficients are
-              supported.
+              branches there. Constants and decimal coefficients are supported.
             </span>
           </div>
           <div>
             <strong>Limits</strong>
             <span>
-              One variable (<code>x</code>) is supported. Division by powers
-              of <code>x</code> works; parentheses, division by other
-              expressions, and functions such as <code>sin</code> are not
-              supported yet.
+              One variable (<code>x</code>) is supported. Division by powers of{" "}
+              <code>x</code> works; parentheses, division by other expressions,
+              and functions such as <code>sin</code> are not supported yet.
             </span>
           </div>
         </div>

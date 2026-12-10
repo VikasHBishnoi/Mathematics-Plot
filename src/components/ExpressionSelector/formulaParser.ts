@@ -66,10 +66,13 @@ export function parseFormula(value: string): FormulaResult {
       constant += sign * value;
     } else {
       const isDivision = match[4] !== undefined;
-      const coefficient = sign * Number(isDivision ? match[4] ?? 1 : match[2] ?? 1);
+      const coefficient =
+        sign * Number(isDivision ? (match[4] ?? 1) : (match[2] ?? 1));
       const power = isDivision
         ? -(match[5] === undefined ? 1 : Number(match[5]))
-        : match[3] === undefined ? 1 : Number(match[3]);
+        : match[3] === undefined
+          ? 1
+          : Number(match[3]);
       if (!Number.isFinite(coefficient) || Math.abs(coefficient) > 1e9) {
         return {
           parameters: empty,

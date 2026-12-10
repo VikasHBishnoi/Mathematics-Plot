@@ -31,9 +31,10 @@ const DrawExpression: React.FC<DrawExpressionProps> = ({
   };
 
   const sampleStep = step ?? (xMax - xMin) / (CANVAS_WIDTH * 1.5);
-  const hasNegativePower = expression.equationParamters.equationParamtersArray.some(
-    (param) => param.power < 0,
-  );
+  const hasNegativePower =
+    expression.equationParamters.equationParamtersArray.some(
+      (param) => param.power < 0,
+    );
   const segments: { x: number; y: number }[][] = [[]];
   let hasSplitAtZero = false;
   for (let x = xMin; x <= xMax; x += sampleStep) {
@@ -54,18 +55,20 @@ const DrawExpression: React.FC<DrawExpressionProps> = ({
 
   return (
     <g>
-      {segments.map((segment, index) => segment.length > 1 ? (
-        <polyline
-          key={index}
-          points={segment.map((point) => `${point.x},${point.y}`).join(" ")}
-          fill="none"
-          stroke={color}
-          strokeWidth={2.8}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      ) : null)}
+      {segments.map((segment, index) =>
+        segment.length > 1 ? (
+          <polyline
+            key={index}
+            points={segment.map((point) => `${point.x},${point.y}`).join(" ")}
+            fill="none"
+            stroke={color}
+            strokeWidth={2.8}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        ) : null,
+      )}
     </g>
   );
 };
