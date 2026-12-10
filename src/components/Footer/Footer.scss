@@ -1,10 +1,13 @@
 .footer {
-    text-align: center;
-    padding: 1rem;
-    font-size: 1rem;
-    background-color: #f8f9fa;
-
-    .footer-heart {
-        color: red;
-    }
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  background: transparent;
+  text-align: center;
+  color: #6f7d91;
+  font-size: 1.14rem;
+  font-weight: 550;
+  letter-spacing: 0.015em;
+}
+.footer-heart {
+  color: #e55d78;
 }

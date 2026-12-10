@@ -2,25 +2,19 @@ import React from "react";
 import "./Button.scss";
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   bgClassName?: string;
-  iconClass?: string;
   icon?: React.ReactNode;
   children?: React.ReactNode;
 }
 
 const Button: React.FC<ButtonProps> = ({
-  bgClassName,
-  iconClass,
+  bgClassName = "",
   icon,
   children,
   ...rest
 }) => {
   return (
-    <button className={`custom-btn ${bgClassName}`} {...rest}>
-      {icon && (
-        <span className={iconClass} style={{ marginRight: children ? 8 : 0 }}>
-          {icon}
-        </span>
-      )}
+    <button className={`focus:outline-none ${bgClassName}`} {...rest}>
+      {icon}
       {children}
     </button>
   );

@@ -55,7 +55,7 @@ const AxisComponent: React.FC = () => {
     }
 
     setTickData(ticks);
-  }, [xAxisMin, xAxisMax, yAxisMin, yAxisMax]);
+  }, [xAxisMin, xAxisMax, yAxisMin, yAxisMax, tickEveryXAxis, tickEveryYAxis]);
   return (
     <g>
       <g>
@@ -63,6 +63,8 @@ const AxisComponent: React.FC = () => {
         <StraightLine
           startPoint={{ x: xAxisMin, y: 0 }}
           endPoint={{ x: xAxisMax, y: 0 }}
+          color="#526077"
+          strokeWidth={1.5}
           labelProps={{
             label: "X Axis",
             alignment: "Down",
@@ -72,6 +74,8 @@ const AxisComponent: React.FC = () => {
         <StraightLine
           startPoint={{ x: 0, y: yAxisMin }}
           endPoint={{ x: 0, y: yAxisMax }}
+          color="#526077"
+          strokeWidth={1.5}
           labelProps={{
             label: "Y Axis",
             alignment: "Up",
@@ -90,7 +94,7 @@ const AxisComponent: React.FC = () => {
                 y1={tick.y0 - tick.tickLen / 2}
                 x2={tick.x}
                 y2={tick.y0 + tick.tickLen / 2}
-                stroke="#333"
+                stroke="#8894a5"
                 strokeWidth={1}
               />
             );
@@ -103,7 +107,7 @@ const AxisComponent: React.FC = () => {
                 y={tick.y0 - tick.tickLen / 2 - 5}
                 fontSize={14}
                 textAnchor="middle"
-                fill="#333"
+                fill="#617089"
               >
                 {tick.v}
               </text>
@@ -117,7 +121,7 @@ const AxisComponent: React.FC = () => {
                 y1={tick.y}
                 x2={tick.x0 + tick.tickLen / 2}
                 y2={tick.y}
-                stroke="#333"
+                stroke="#8894a5"
                 strokeWidth={1}
               />
             );
@@ -130,7 +134,7 @@ const AxisComponent: React.FC = () => {
                 y={tick.y}
                 fontSize={14}
                 textAnchor="start"
-                fill="#333"
+                fill="#617089"
                 alignmentBaseline="middle"
               >
                 {tick.v}

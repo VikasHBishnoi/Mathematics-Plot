@@ -33,7 +33,7 @@ const ActivityArea: React.FC = () => {
           constant: 2,
         },
       },
-    ]
+    ],
   );
   return (
     <Provider>

@@ -3,12 +3,14 @@
 An interactive graphing tool built with React for visualizing mathematical functions, inspired by GeoGebra.
 
 ## 🚀 Features (Planned)
+
 - Function plotting (e.g., y = x^c1^ where c1 can be any constant value, plus support for trigonometric functions)
 - Zoom and pan support
 - Sliders for dynamic parameters
 - Coordinate geometry tools
 
 ## 🛠️ Tech Stack
+
 - React (Vite or CRA)
 - JavaScript (ES6+)
 - HTML5, CSS3
@@ -21,3 +23,4 @@ git clone https://github.com/VikasHBishnoi/Mathematics-Plot.git
 cd Mathematics-Plot
 npm install
 npm run dev # or npm start if using CRA
+```
