@@ -2,6 +2,7 @@ import React from "react";
 import { ExpressionInterface } from "../../../Interface";
 import { useProvider } from "../../redux/Provider";
 import { xToSvg, yToSvg } from "../HelperFunction/HelperFunction";
+import { CANVAS_WIDTH } from "../Svgconstants";
 
 interface DrawExpressionProps {
   expression: ExpressionInterface;
@@ -12,7 +13,7 @@ interface DrawExpressionProps {
 const DrawExpression: React.FC<DrawExpressionProps> = ({
   expression,
   color = "blue",
-  step = 0.1,
+  step,
 }) => {
   const { state } = useProvider();
   const { axisMin: xMin, axisMax: xMax } = state.xAxisDetails;
@@ -29,18 +30,11 @@ const DrawExpression: React.FC<DrawExpressionProps> = ({
     return sum;
   };
 
-  const hasFractionalPower = () => {
-    return expression.equationParamters.equationParamtersArray.some(
-      (param) => param.power < 1 && param.power > -1
-    );
-  };
-
-  // Generate points
+  const sampleStep = step ?? (xMax - xMin) / (CANVAS_WIDTH * 1.5);
   const points: { x: number; y: number }[] = [];
-  const loopStart = hasFractionalPower() ? 0 : xMin;
-
-  for (let x = loopStart; x <= xMax; x += step) {
+  for (let x = xMin; x <= xMax; x += sampleStep) {
     const y = evaluate(x);
+    if (!Number.isFinite(y)) continue;
     points.push({ x: xToSvg(x, xMin, xMax), y: yToSvg(y, yMin, yMax) });
   }
 
@@ -48,7 +42,7 @@ const DrawExpression: React.FC<DrawExpressionProps> = ({
   const pointsStr = points.map((p) => `${p.x},${p.y}`).join(" ");
 
   return (
-    <polyline points={pointsStr} fill="none" stroke={color} strokeWidth={2} />
+    <polyline points={pointsStr} fill="none" stroke={color} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
   );
 };
 

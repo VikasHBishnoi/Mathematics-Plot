@@ -29,6 +29,10 @@ const FeedbackPopup: React.FC<FeedbackPopupProps> = ({
         const last = focusable?.[focusable.length - 1];
 
         const handleTab = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                onClose();
+                return;
+            }
             if (e.key !== "Tab" || !focusable) return;
             if (e.shiftKey) {
                 if (document.activeElement === first) {
@@ -44,7 +48,7 @@ const FeedbackPopup: React.FC<FeedbackPopupProps> = ({
 
         document.addEventListener("keydown", handleTab);
         return () => document.removeEventListener("keydown", handleTab);
-    }, [open]);
+    }, [open, onClose]);
 
     // Auto-focus first button
     useEffect(() => {
@@ -64,8 +68,9 @@ const FeedbackPopup: React.FC<FeedbackPopupProps> = ({
                 onClick={e => e.stopPropagation()}
                 aria-modal="true"
                 role="dialog"
+                aria-labelledby="formula-guide-title"
             >
-                <h2>{title}</h2>
+                <h2 id="formula-guide-title">{title}</h2>
                 <div className="modal-body">{children}</div>
                 <div className="modal-actions">
                     {buttons.map((btn, idx) => (

@@ -5,6 +5,7 @@ export interface ExpressionInterface {
         equationParamtersArray: ExpressionParameters[];
         constant: number;
     };
+    formulaError?: string;
 }
 export interface ExpressionParameters {
     power: number;

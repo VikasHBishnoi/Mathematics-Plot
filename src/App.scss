@@ -1,12 +1,16 @@
 .app-container {
   height: 100vh;
+  height: 100dvh;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between
+  background: #f4f7fb;
+  color: #17243a;
+  overflow: hidden;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 760px), (max-height: 660px) {
+  .app-container { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
 }

@@ -1,9 +1,2 @@
-.function-input{
-    padding: 0px;
-    min-height: 34px;
-    font-size: 1rem;    
-    font-weight: 500;
-    border-radius: 8px;
-    border: 1px solid #E0E0E0;
-    padding-left: 8px;
-}
+.function-input { min-height:36px; padding:7px 9px; border:1px solid #e5e9f0; border-radius:8px; background:#f8f9fc; color:#25334a; font-size:.9rem; font-weight:550; }
+.function-input::placeholder { color:#a2adbd; }
